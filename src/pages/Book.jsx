@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { areas, locales, ritualDetails } from "../content";
 import { categories } from "../catalogue";
 import { useLanguage } from "../language";
@@ -17,6 +17,9 @@ const stepLabels = [
   ["যোগাযোগ", "संपर्क", "Contact"],
   ["দেখে জমা দিন", "जाँचकर भेजें", "Review & send"],
 ];
+const accountGate = ["পুজোর অনুরোধ করতে আগে আপনার অ্যাকাউন্টে সাইন ইন করুন বা নতুন অ্যাকাউন্ট খুলুন।", "पूजा का अनुरोध करने से पहले साइन इन करें या नया खाता बनाएँ।", "Please sign in or create an account before requesting a puja." ];
+const accountLink = ["সাইন ইন / অ্যাকাউন্ট খুলুন", "साइन इन / खाता बनाएँ", "Sign in / Create account"];
+const signedInAs = ["এই অ্যাকাউন্ট দিয়ে বুকিং হবে", "यह बुकिंग इस खाते से जुड़ी होगी", "This request will be linked to"];
 const Motion = motion;
 
 export default function Book() {
@@ -28,15 +31,32 @@ export default function Book() {
 function BookingForm({ initialRitual, preferred }) {
   const { language, t } = useLanguage();
   const navigate = useNavigate();
+  const location = useLocation();
   const retry = useRef(null);
   const [ritual, setRitual] = useState(initialRitual);
   const [fields, setFields] = useState({});
+  const [customer, setCustomer] = useState(undefined);
+  const [accountError, setAccountError] = useState(false);
   const [errors, setErrors] = useState([]);
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState(0);
   const panelRef = useRef(null);
   const bind = (name) => ({ value: fields[name] ?? "", onChange: (event) => setFields((current) => ({ ...current, [name]: event.target.value })) });
+
+  useEffect(() => {
+    let active = true;
+    bookingApi("account").then((profile) => {
+      if (!active) return;
+      setCustomer(profile);
+      setFields((current) => ({ ...current, name: current.name ?? profile.name, phone: current.phone ?? profile.phone ?? "" }));
+    }).catch((cause) => {
+      if (!active) return;
+      setCustomer(null);
+      if (cause.status !== 401) setAccountError(true);
+    });
+    return () => { active = false; };
+  }, []);
 
   function validateStep(form, target = step) {
     const invalid = stepFields[target].filter((field) => {
@@ -88,6 +108,24 @@ function BookingForm({ initialRitual, preferred }) {
   }
 
   const invalid = (field) => errors.includes(field) || undefined;
+  if (customer === undefined) {
+    return <section className="narrow page-section"><p role="status">{t(b.loading)}</p></section>;
+  }
+  if (!customer) {
+    const next = `${location.pathname}${location.search}`;
+    const signIn = `/account?next=${encodeURIComponent(next)}`;
+    return (
+      <section className="narrow page-section">
+        <p className="coverage">{t("coverage")}</p>
+        <h1>{t("book")}</h1>
+        <div className="panel account-required">
+          <p className="intro">{t(accountGate)}</p>
+          {accountError && <p className="error" role="alert">{t(b.failure)}</p>}
+          <Link className="button primary" to={signIn}>{t(accountLink)}</Link>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="narrow page-section">
       <p className="coverage">{t("coverage")}</p>
@@ -118,6 +156,7 @@ function BookingForm({ initialRitual, preferred }) {
             <label>{t("locality")}<input name="locality" {...bind("locality")} maxLength={120} required aria-invalid={invalid("locality")} /></label>
           </div>
           <div className="form-grid" hidden={step !== 2}>
+            <p className="wide muted">{t(signedInAs)} {customer.email}</p>
             <label>{t("name")}<input name="name" {...bind("name")} autoComplete="name" maxLength={80} required aria-invalid={invalid("name")} /></label>
             <label>{t(b.phone)}<input name="phone" {...bind("phone")} type="tel" autoComplete="tel" inputMode="tel" pattern="(?:[+]91)?[6-9][0-9]{9}" placeholder="9876543210" maxLength={13} required aria-invalid={invalid("phone")} /></label>
             <label className="wide">{t("notes")}<textarea name="notes" {...bind("notes")} rows={3} maxLength={300} /></label>

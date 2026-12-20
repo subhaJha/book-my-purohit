@@ -3,6 +3,7 @@ import { bookingApi } from "../bookingApi";
 import { bookingCopy as b } from "../bookingCopy";
 import { areas, locales, ritualDetails } from "../content";
 import { useLanguage } from "../language";
+import AccountRoleSwitch from "../components/AccountRoleSwitch";
 
 const labels = {
   title: ["পুরোহিত পোর্টাল", "पुरोहित पोर्टल", "Purohit portal"],
@@ -47,6 +48,7 @@ export default function PurohitPortal() {
 
   return (
     <section className="narrow page-section">
+      <AccountRoleSwitch active="purohit" />
       <h1>{t(labels.title)}</h1>
       {error && <p className="error" role="alert">{t(error)}</p>}
       {schedule === undefined ? <p role="status">{t(b.loading)}</p> : schedule ? (
