@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://book-my-purohit.vercel.app/sitemap.xml

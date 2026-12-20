@@ -30,11 +30,6 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = translation(language)([
-      "বাড়ির পুজোর জন্য পুরোহিত | বুক মাই পুরোহিত",
-      "घर की पूजा के लिए पुरोहित | बुक माय पुरोहित",
-      "Book My Purohit | Home puja requests in Malda",
-    ]);
     try {
       localStorage.setItem("purohit-language", language);
     } catch {

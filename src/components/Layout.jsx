@@ -5,6 +5,7 @@ import { useLanguage } from "../language";
 import { bookingCopy as b } from "../bookingCopy";
 import { whatsappLink } from "../contact";
 import ApiLoader from "./ApiLoader";
+import { applyPageSEO } from "../seo";
 
 const purohitLogin = ["পুরোহিত লগইন", "पुरोहित लॉगिन", "Purohit login"];
 const admin = ["অ্যাডমিন ড্যাশবোর্ড", "एडमिन डैशबोर्ड", "Admin Dashboard"];
@@ -16,6 +17,7 @@ export default function Layout({ children }) {
   const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { applyPageSEO(pathname, language); }, [pathname, language]);
 
   return (
     <>

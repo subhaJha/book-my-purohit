@@ -17,7 +17,10 @@ if (backend) {
 }
 
 rewrites.push(
-  { source: "/:page(rituals|purohits|book|track|account|about|admin|purohit-portal)", destination: "/index.html" },
+  { source: "/about", destination: "/about/index.html" },
+  { source: "/rituals", destination: "/rituals/index.html" },
+  { source: "/purohits", destination: "/purohits/index.html" },
+  { source: "/:page(book|track|account|admin|purohit-portal)", destination: "/index.html" },
   { source: "/track/:id", destination: "/index.html" },
   { source: "/purohit/:id", destination: "/index.html" },
 );

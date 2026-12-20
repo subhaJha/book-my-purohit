@@ -48,7 +48,10 @@ const server = createServer((req, res) => {
   const pathname = req.url.split("?")[0];
   const asset = pathname.match(/^\/assets\/([a-zA-Z0-9_.-]+\.([a-z]+))$/);
   const page = /^\/(?:rituals|purohits|purohit\/[0-9]+|book|track(?:\/[a-f0-9]{32})?|admin|account|about|purohit-portal)?\/?$/.test(pathname);
-  const file = asset ? resolve(dist, "assets", asset[1]) : index;
+  const publicPage = ["/about", "/rituals", "/purohits"].includes(pathname)
+    ? resolve(dist, pathname.slice(1), "index.html")
+    : index;
+  const file = asset ? resolve(dist, "assets", asset[1]) : publicPage;
   const type = asset ? types[asset[2]] : "text/html; charset=utf-8";
   if ((!asset && !page) || !type || !existsSync(file)) {
     res.writeHead(404).end();

@@ -19,8 +19,8 @@ const heroTagline = [
 const heroIntro = ["গৃহপ্রবেশ, অন্নপ্রাশন বা বাড়ির পুজো। তারিখ আর এলাকা জানান, আমরা স্থানীয় পুরোহিতের সঙ্গে সময় মিলিয়ে দেব।", "गृह प्रवेश, अन्नप्राशन या घर की पूजा। तारीख और इलाका बताएं, हम स्थानीय पुरोहित की उपलब्धता देखेंगे।", "For griha pravesh, annaprashan and home pujas. Share your date and locality and we’ll check availability with a local purohit."];
 const stepDetails = [
   ["তালিকা থেকে পুজোটি বেছে নিন, অথবা আপনার পুজোর নাম লিখুন।", "सूची से पूजा चुनें या अपनी पूजा का नाम लिखें।", "Pick a puja from the catalogue or tell us what you’re planning."],
-  ["মোবাইল নম্বর দিন এবং বুকিং দেখার ব্যক্তিগত লিঙ্কটি রাখুন।", "मोबाइल नंबर दें और बुकिंग का निजी लिंक संभालकर रखें।", "Leave your mobile number and save your private tracking link."],
-  ["পুরোহিতের নাম, দক্ষিণা ও যাতায়াতের খরচ দেখে বুকিং নিশ্চিত করুন।", "पुरोहित का नाम, दक्षिणा और यात्रा खर्च देखकर बुकिंग पक्की करें।", "Review the purohit’s name, dakshina and travel cost before confirming."],
+  ["সাইন ইন করুন বা অ্যাকাউন্ট খুলুন, তারপর তারিখ ও এলাকা জানান। আপনার নাম ও নম্বর আগে থেকেই পূরণ থাকবে।", "साइन इन करें या खाता बनाएँ, फिर तारीख और इलाका बताएं। आपका नाम और मोबाइल नंबर पहले से भरा रहेगा।", "Sign in or create an account, then share your date and area. Your name and mobile number prefill."],
+  ["পুরোহিতের সময় ও খরচের প্রস্তাব দেখুন; আপনার সম্মতির পর বুকিং নিশ্চিত হবে।", "पुरोहित की उपलब्धता और खर्च देखें; आपकी सहमति के बाद बुकिंग पक्की होगी।", "Review the purohit’s availability and quote; your booking is confirmed after you accept."],
 ];
 const reassurance = [
   ["বুকিংয়ের আগে খরচ জানুন", "बुकिंग से पहले खर्च जानें", "Know the quote before you confirm"],
