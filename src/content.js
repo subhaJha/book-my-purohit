@@ -26,7 +26,7 @@ export const copy = {
   purohits: ["পুরোহিত", "पुरोहित", "Purohits"],
   book: ["পুজোর অনুরোধ পাঠান", "पूजा का अनुरोध भेजें", "Request a puja"],
   coverage: ["ইংরেজবাজার ও পুরাতন মালদা", "इंग्लिश बाज़ार और पुराना मालदा", "English Bazar and Old Malda"],
-  hero: ["মালদায় বাড়ির পুজোর জন্য পুরোহিত বুক করুন", "मालदा में घर की पूजा के लिए पुरोहित बुक करें", "Book a purohit for your home puja in Malda"],
+  hero: ["আপনার প্রতিটি শুভ মুহূর্তে, পাশে থাকুক একজন অভিজ্ঞ পুরোহিত।", "हर शुभ अवसर पर, आपके साथ हों एक अनुभवी पुरोहित।", "An experienced purohit beside you for every auspicious moment."],
   intro: ["পুজো, তারিখ আর এলাকা জানান। পুরোহিতের সময় মিলিয়ে খরচ ও পুজোর সামগ্রীর তালিকা WhatsApp-এ জানানো হবে।", "पूजा, तारीख और इलाका बताएं। पुरोहित की उपलब्धता देखकर खर्च और पूजा सामग्री की सूची WhatsApp पर भेजी जाएगी।", "Share your puja, date and locality. We’ll check availability and send the cost and samagri list on WhatsApp."],
   choose: ["পুজো বেছে নিন", "पूजा चुनें", "Choose a puja"],
   chat: ["WhatsApp-এ কথা বলুন", "WhatsApp पर बात करें", "Chat on WhatsApp"],

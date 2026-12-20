@@ -47,7 +47,7 @@ const server = createServer((req, res) => {
   }
   const pathname = req.url.split("?")[0];
   const asset = pathname.match(/^\/assets\/([a-zA-Z0-9_.-]+\.([a-z]+))$/);
-  const page = /^\/(?:rituals|purohits|purohit\/[0-9]+|book|track(?:\/[a-f0-9]{32})?|admin|account|purohit-portal)?\/?$/.test(pathname);
+  const page = /^\/(?:rituals|purohits|purohit\/[0-9]+|book|track(?:\/[a-f0-9]{32})?|admin|account|about|purohit-portal)?\/?$/.test(pathname);
   const file = asset ? resolve(dist, "assets", asset[1]) : index;
   const type = asset ? types[asset[2]] : "text/html; charset=utf-8";
   if ((!asset && !page) || !type || !existsSync(file)) {

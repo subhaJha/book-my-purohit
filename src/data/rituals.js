@@ -3,7 +3,7 @@ export const rituals = [
     id: "lakshmi",
     name: "Lakshmi Puja",
     image:
-      "../../assets/purohit-hero.png",
+      "../../assets/purohit-hero.webp",
   },
   {
     id: "saraswati",
